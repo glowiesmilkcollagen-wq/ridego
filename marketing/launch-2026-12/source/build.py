@@ -147,27 +147,28 @@ S[11] = ("green", brand("LAST CALL") + f"""
 <div class="foot"><span>💬 I-message kami para ma-approve</span><span>#RideGoPH</span></div>""")
 
 S[12] = ("", brand("IT'S OFFICIAL") + f"""
-<div style="position:absolute;left:0;right:0;top:230px;text-align:center">
-  <div class="sub" style="letter-spacing:8px;font-size:34px">🔓 ITO NA ANG HINIHINTAY NIYO</div>
-  <div class="h y" style="font-size:330px;letter-spacing:-12px;margin-top:20px;line-height:.95">12.12</div>
-  <div class="h" style="font-size:84px;margin-top:20px">SABADO · DECEMBER 12</div>
-  <div class="card" style="display:inline-block;margin-top:60px;padding:28px 56px;font-weight:900;font-size:52px;color:#E5195E">OPEN NA ANG PABILI 🛵</div>
+<div style="position:absolute;left:0;right:0;top:220px;text-align:center">
+  <div class="sub" style="letter-spacing:8px;font-size:34px">📍 UNANG BUBUKSAN SA…</div>
+  <div style="font-size:190px;margin-top:30px;line-height:1">📍</div>
+  <div class="h y" style="font-size:200px;line-height:.95;margin-top:10px">CARCAR<br>CITY!</div>
+  <div class="card" style="display:inline-block;margin-top:56px;padding:28px 56px;font-weight:900;font-size:48px;color:#E5195E">Carcarnon, kayo ang mauuna! 🛵</div>
 </div>""")
 
-S[13] = ("", brand("BUKAS NA") + f"""
-<div style="position:absolute;left:0;right:0;top:190px;text-align:center">
-  <div class="h y" style="font-size:560px;line-height:1;letter-spacing:-20px">1</div>
-  <div class="h" style="font-size:150px;margin-top:-10px">BUKAS NA!</div>
-  <div class="sub" style="margin-top:30px">Sabado, December 12 · Ready ka na ba? 🛵</div>
+S[13] = ("", brand("MALAPIT NA") + f"""
+<div style="position:absolute;left:0;right:0;top:250px;text-align:center">
+  <div style="font-size:240px;line-height:1">🔥</div>
+  <div class="sub" style="letter-spacing:8px;font-size:36px;margin-top:30px">KONTING-KONTI NA LANG</div>
+  <div class="h" style="font-size:170px;margin-top:10px">SOON NA<br><span class="y">SOON!</span></div>
+  <div class="sub" style="margin-top:40px">Carcar, ready ka na ba? 🛵 🔔 I-on ang notifications</div>
 </div>""")
 
-S[14] = ("", brand("12.12") + f"""
+S[14] = ("", brand("CARCAR CITY") + f"""
 <div style="position:absolute;left:64px;top:220px;width:600px">
   <div class="h" style="font-size:150px">OPEN<br><span class="y">NA!</span> 🎉</div>
-  <div class="sub" style="margin:36px 0 48px">Mag-Pabili at mag-Pasugo simula ngayon.</div>
+  <div class="sub" style="margin:36px 0 48px">Mag-Pabili at mag-Pasugo sa Carcar simula ngayon.</div>
   {checks(["🍔 Pagkain","💊 Gamot","🛒 Grocery","📦 Padala"])}
 </div>
-{phone("c1", 680, 270, 350, 880, 4)}
+{phone("c1", 690, 270, 340, 880, 4)}
 <div class="foot"><span>👉 Order na — link sa caption</span><span>#RideGoPH</span></div>""")
 
 S[15] = ("", brand("DAY 1") + f"""

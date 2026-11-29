@@ -1,8 +1,8 @@
 # RideGoPH Pabili — Launch Countdown (Nov 29 → Dec 12, 2026)
 
-Goal: build hype and a waitlist with "coming soon" posts, and recruit riders, **without revealing the opening date**. The date (Sat, Dec 12) is revealed only on **Thu, Dec 10**.
+Goal: build hype and a waitlist with "coming soon" posts, and recruit riders. **The opening date is never posted** — the big reveal on Thu, Dec 10 is the location (Carcar City), and the date is only "announced" by the OPEN NA post itself.
 Channel: Facebook Page (scheduled). All times are Philippine time (PHT).
-Placeholders to fill before scheduling: **[ORDER LINK]** (how people order: app link / Messenger / form), **[AREA]** (launch coverage area).
+Placeholders to fill before scheduling: **[ORDER LINK]** (how people order: app link / Messenger / form), area = **Carcar City**.
 
 | # | When (PHT) | Theme | Format |
 |---|---|---|---|
@@ -17,8 +17,8 @@ Placeholders to fill before scheduling: **[ORDER LINK]** (how people order: app 
 | 9 | Mon Dec 7, 7:30 PM | How it works in 3 steps | Carousel / app screenshots |
 | 10 | Tue Dec 8, 7:30 PM | Live tracking + call/text rider | Photo / screenshot |
 | 11 | Wed Dec 9, 7:30 PM | Rider hiring #2 (last call) | Photo |
-| 12 | Thu Dec 10, 7:30 PM | 🔓 DATE REVEAL: Dec 12 + FAQ | Carousel |
-| 13 | Fri Dec 11, 7:30 PM | BUKAS NA! | Photo |
+| 12 | Thu Dec 10, 7:30 PM | 📍 LOCATION REVEAL: Carcar City + FAQ | Photo |
+| 13 | Fri Dec 11, 7:30 PM | "Soon na soon!" (no date) | Photo |
 | 14 | Sat Dec 12, 7:00 AM | LAUNCH: open for orders | Photo |
 | 15 | Sat Dec 12, 6:00 PM | Day 1 thank-you | Photo |
 
@@ -172,43 +172,40 @@ Placeholders to fill before scheduling: **[ORDER LINK]** (how people order: app 
 >
 > #RideGoPH #RiderHiring
 
-## 12 · Thu Dec 10, 7:30 PM — DATE REVEAL + FAQ
-**Visual (carousel):** Card 1 = big reveal "DECEMBER 12 · SABADO · OPEN NA!"; then one FAQ per card.
+## 12 · Thu Dec 10, 7:30 PM — LOCATION REVEAL + FAQ
+**Visual:** "UNANG BUBUKSAN SA… CARCAR CITY!"
 
-> 🔓 ITO NA ANG HINIHINTAY NIYO! 🎉
+> 📍 IT'S OFFICIAL! Unang bubuksan ang RideGoPH Pabili sa… CARCAR CITY! 🎉
 >
-> Magbubukas ang RideGoPH Pabili sa SABADO, DECEMBER 12 sa [AREA]! 🛵
->
-> (Sa mga nakahula sa comments noong Linggo — i-message kami para sa surprise niyo! 🎁)
+> Carcarnon, kayo ang mauuna! Malapit na malapit na kaming magbukas — abangan ang anunsyo dito sa page. 👀
 >
 > Mga madalas itanong: ❓
->
 > 💵 Paano magbayad? — Cash muna sa ngayon (GCash coming soon)
 > 🛍️ Ano'ng puwedeng ipabili? — Halos kahit ano: pagkain, gamot, grocery, hardware
 > 💰 Magkano? — Halaga sa resibo + delivery fee na makikita mo bago ka mag-book
-> 📍 Saan available? — [AREA]
+> 📍 Saan available? — Carcar City
 >
 > May iba pang tanong? I-comment lang! 👇
 >
-> #RideGoPH #Pabili
+> #RideGoPH #Pabili #CarcarCity
 
-## 13 · Fri Dec 11, 7:30 PM — Bukas na!
-**Visual:** Big "BUKAS NA!" with countdown "1".
+## 13 · Fri Dec 11, 7:30 PM — Soon na soon!
+**Visual:** 🔥 "KONTING-KONTI NA LANG · SOON NA SOON!"
 
-> BUKAS NA! 🎉 Magbubukas na ang RideGoPH Pabili sa [AREA]!
+> Carcar, konting-konti na lang! 🔥🛵
 >
-> I-save na ang link para ready ka bukas: [ORDER LINK]
+> Naka-ready na ang mga rider namin. Ikaw, ready ka na ba? 👀
 >
-> See you tomorrow! 🛵💙
+> I-on ang notifications ng page para ikaw ang unang makaalam pag OPEN NA kami! 🔔
 >
-> #RideGoPH #Pabili
+> #RideGoPH #Pabili #CarcarCity
 
 ## 14 · Sat Dec 12, 7:00 AM — LAUNCH
-**Visual:** Bright brand colors, rider waving, "OPEN NA! 🛵 Order na".
+**Visual:** "OPEN NA! 🎉" with app screen, pill "CARCAR CITY".
 
-> OPEN NA KAMI! 🎉🛵
+> OPEN NA KAMI, CARCAR! 🎉🛵
 >
-> Simula ngayon, puwede ka nang mag-Pabili at mag-Pasugo sa [AREA]!
+> Simula ngayon, puwede ka nang mag-Pabili at mag-Pasugo sa Carcar City!
 >
 > Almusal, gamot, grocery, o padala — isang tap lang, rider na ang bahala.
 >
@@ -216,7 +213,7 @@ Placeholders to fill before scheduling: **[ORDER LINK]** (how people order: app 
 >
 > Bago pa lang kami kaya salamat sa pasensya at suporta! Sabihin niyo sa amin kung paano pa kami gagaling. 💙
 >
-> #RideGoPH #Pabili #Pasugo #OpenNa
+> #RideGoPH #Pabili #Pasugo #CarcarCity #OpenNa
 
 ## 15 · Sat Dec 12, 6:00 PM — Day 1 thank-you
 **Visual:** Photo from an actual Day 1 delivery (take one that day!) — or graphic "Salamat, Day 1!".
