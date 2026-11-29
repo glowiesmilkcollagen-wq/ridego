@@ -179,6 +179,107 @@ S[15] = ("", brand("DAY 1") + f"""
   <div class="sub" style="margin-top:50px">Tuloy-tuloy lang kami. Order pa rin ngayong gabi! 🛵</div>
 </div>""")
 
+
+def emojis_card(items, cols=2, h=230, fs=96):
+    return f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:24px">' + "".join(
+        f'<div class="card" style="height:{h}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px"><div style="font-size:{fs}px">{e}</div><div style="font-weight:800;font-size:32px;text-align:center;padding:0 16px">{t}</div></div>' for e,t in items) + '</div>'
+
+XMAS = '<div style="position:absolute;right:40px;bottom:120px;font-size:150px;opacity:.18;transform:rotate(-12deg)">🎄</div>'
+
+S[8] = ("", brand() + f"""
+<div style="position:absolute;left:80px;right:80px;top:200px;text-align:center">
+  <div class="sub y" style="font-size:32px;letter-spacing:6px;font-weight:800">CARCAR, TANONG LANG!</div>
+  <div class="h" style="font-size:92px;margin:20px 0 50px">Saan ka madalas<br><span class="y">magpabili?</span> 🏪</div>
+  {emojis_card([("🍛","Karinderya"),("💊","Botika"),("🛒","Grocery"),("🏪","Tindahan sa kanto")])}
+  <div class="sub" style="margin-top:44px">I-tag ang paborito mong tindahan! 👇</div>
+</div>""")
+
+S[16] = ("", brand() + f"""
+<div style="position:absolute;left:80px;right:80px;top:200px;text-align:center">
+  <div class="sub y" style="font-size:32px;letter-spacing:6px;font-weight:800">CARCARNON, AMININ!</div>
+  <div class="h" style="font-size:84px;margin:20px 0 50px">Ano ang hindi mo<br><span class="y">matanggihan?</span> 😋</div>
+  {emojis_card([("🐷","Lechon"),("🥓","Chicharon"),("🍘","Ampao"),("🥮","Bocarillo")])}
+  <div class="sub" style="margin-top:44px">I-comment ang sagot mo! 👇</div>
+</div>""")
+
+S[17] = ("", brand() + XMAS + f"""
+<div style="position:absolute;left:64px;top:220px;width:600px">
+  <div style="font-size:150px;line-height:1">🎁</div>
+  <div class="h" style="font-size:80px;margin-top:20px">May regalong<br>ipapadala?</div>
+  <div class="h y" style="font-size:92px;margin-top:16px">PASUGO<br>na lang!</div>
+  <div class="sub" style="margin-top:36px">Kukunin ng rider, ihahatid kahit saan sa Carcar. 🛵</div>
+</div>
+{phone("c5", 690, 300, 340, 880, 4)}{FOOT}""")
+
+S[18] = ("green", brand("HIRING PA RIN") + f"""
+<div style="position:absolute;left:64px;top:210px;width:590px">
+  <div class="h" style="font-size:92px">Dagdag kita<br>ngayong <span class="y">Pasko?</span> 🎄</div>
+  <div class="sub" style="margin:30px 0 44px">Maging RideGoPH Pabili rider sa Carcar!</div>
+  {checks(["100% ng fee sa'yo*","Ikaw ang may hawak ng oras","Motor + lisensya + smartphone"])}
+  <div style="font-size:22px;opacity:.85">*sa launch period</div>
+</div>
+{phone("r5", 690, 290, 340, 840, 4)}
+<div class="foot"><span>💬 Comment "RIDER" o i-message kami</span><span>#RideGoPH</span></div>""")
+
+items = ["Hamon","Keso de bola","Spaghetti + sauce","Fruit salad","Yelo + softdrinks"]
+lst = "".join(f'<div style="display:flex;gap:22px;align-items:center;font-weight:700;font-size:40px;padding:16px 0;border-bottom:2px dashed #F3C3D4"><span style="width:46px;height:46px;border:4px solid #E5195E;border-radius:10px;flex:none"></span>{t}</div>' for t in items)
+S[19] = ("", brand() + XMAS + f"""
+<div style="position:absolute;left:110px;right:110px;top:200px">
+  <div class="h" style="font-size:96px;text-align:center">Noche Buena<br><span class="y">checklist</span> 🎄</div>
+  <div class="card" style="margin-top:46px;padding:36px 52px;transform:rotate(-1.5deg)">{lst}</div>
+  <div class="sub" style="text-align:center;margin-top:44px">Isulat lang — ang rider ang bibili. 🛵</div>
+</div>""")
+
+S[20] = ("", brand("SNEAK PEEK") + f"""
+<div style="position:absolute;left:64px;top:220px;width:580px">
+  <div class="h" style="font-size:76px">Kita mo ang<br>fee <span class="y">BAGO</span> ka<br>mag-book.💯</div>
+  <div class="sub" style="margin:36px 0 44px">Walang surprise sa dulo.</div>
+  {checks(["Cash muna (GCash soon)","Resibo + fee pagdating","Hanggang 5 tindahan"])}
+</div>
+{phone("c3", 680, 260, 350, 900, 4)}{FOOT}""")
+
+S[21] = ("", brand() + XMAS + f"""
+<div style="position:absolute;left:80px;right:80px;top:220px;text-align:center">
+  <div class="h" style="font-size:80px">Busy sa paghahanda<br>sa Pasko? 😵‍💫</div>
+  <div style="display:flex;gap:28px;margin-top:56px">
+    <div class="card" style="flex:1;padding:44px 20px"><div style="font-size:130px">👩‍🍳</div><div style="font-weight:800;font-size:36px;margin-top:10px">Ikaw:<br>nagluluto</div></div>
+    <div class="card" style="flex:1;padding:44px 20px"><div style="font-size:130px">🛵</div><div style="font-weight:800;font-size:36px;margin-top:10px">Rider:<br>pumipila sa grocery</div></div>
+  </div>
+  <div class="h y" style="font-size:72px;margin-top:56px">Teamwork! 🤝</div>
+</div>""")
+
+S[22] = ("", brand(None) + f"""
+<div style="position:absolute;left:0;right:0;top:230px;text-align:center">
+  <div style="font-size:220px;line-height:1">🎄</div>
+  <div class="h" style="font-size:136px;margin-top:30px">MALIPAYONG</div>
+  <div class="h y" style="font-size:190px">PASKO!</div>
+  <div class="sub" style="margin-top:36px;font-size:44px">Merry Christmas, Carcar! ❤️</div>
+</div>
+<div class="foot" style="justify-content:center"><span>— RideGoPH Pabili 🛵</span></div>""")
+
+S[23] = ("", brand() + f"""
+<div style="position:absolute;left:80px;right:80px;top:200px;text-align:center">
+  <div class="h" style="font-size:88px">Pagkatapos ng<br><span class="y">handaan…</span> 😅</div>
+  <div class="sub" style="margin:24px 0 44px">Ano ang una mong kailangan?</div>
+  {emojis_card([("💊","Gamot sa tiyan"),("🧊","Yelo"),("🥤","Softdrinks"),("😴","Tulog lang")])}
+</div>""")
+
+S[24] = ("dark", brand() + f"""
+<div style="position:absolute;left:0;right:0;top:260px;text-align:center">
+  <div style="font-size:200px;line-height:1">💊🌙</div>
+  <div class="h" style="font-size:104px;margin-top:40px">Biglang kailangan<br>ng <span class="y">gamot?</span></div>
+  <div class="sub" style="margin:40px auto 0;max-width:860px">Huwag nang lumabas habang masama ang pakiramdam. Ang rider ang pupunta sa botika. 🛵</div>
+</div>{FOOT}""")
+
+S[25] = ("dark", brand(None) + f"""
+<div style="position:absolute;left:0;right:0;top:230px;text-align:center">
+  <div style="font-size:200px;line-height:1">🎆</div>
+  <div class="h" style="font-size:120px;margin-top:30px">MALIPAYONG</div>
+  <div class="h y" style="font-size:150px">BAG-ONG TUIG!</div>
+  <div class="sub" style="margin-top:36px;font-size:42px">Happy New Year, Carcar! 🎉</div>
+</div>
+<div class="foot" style="justify-content:center"><span>— RideGoPH Pabili 🛵</span></div>""")
+
 html = "<html><head><meta charset='utf-8'><style>" + CSS + "</style></head><body>" + "".join(
     f'<div class="s {c}" id="p{n}">{b}</div>' for n, (c, b) in S.items()) + "</body></html>"
 (D / "creatives.html").write_text(html)
