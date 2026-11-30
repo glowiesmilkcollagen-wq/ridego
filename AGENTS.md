@@ -49,5 +49,7 @@ The owner wants every change traceable. For each change you commit:
    part of the build fingerprint).
 2. Add an entry at the top of `CHANGELOG.md`: version, date, **what** changed (grouped as App / Server / Dashboard / Store) and
    **why**, in plain words for a non-programmer.
-3. Commit, then tag the commit: `git tag -a v<version> -m "<one-line summary>"` and push the tag (`git push origin v<version>`).
+3. Commit. Then, in a follow-up commit, add `v<version> <short commit id>` to `docs/versions.txt` and put the code ID in the
+   CHANGELOG heading (`## [x.y.z] — date · code` followed by the commit ID). Tags come from `sh scripts/tag-versions.sh`;
+   cloud sessions may not be allowed to push tags, so the owner runs that script on their Mac.
 4. Never delete or move old tags; they are how older versions are traced and restored.

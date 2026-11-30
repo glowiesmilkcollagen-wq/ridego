@@ -1,7 +1,9 @@
 # Changelog
 
 Every change to Pabili gets a version number here, with **what** changed and **why**.
-Older versions are kept as git tags (`v1.0.3`, `v1.0.2`, …), so any version can be looked at or restored later.
+Every version records its **code** reference (a git commit ID, shown next to the date) and is kept as a git tag
+(`v1.0.3`, `v1.0.2`, …), so any version can be looked at or restored later. The full list is in `docs/versions.txt`;
+after `git pull`, run `sh scripts/tag-versions.sh` on your Mac to put the tags on GitHub.
 
 ## How versions work
 
