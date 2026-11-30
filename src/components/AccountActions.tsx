@@ -6,6 +6,7 @@ import { confirmAction, notify } from '@/components/admin/ui';
 import { deleteMyAccount } from '@/lib/api';
 import { SUPPORT_EMAIL } from '@/lib/legal';
 import { errorText } from '@/lib/supabase';
+import { RELEASE } from '@/lib/version';
 import { colors } from '@/lib/theme';
 import { useLegal } from './LegalModal';
 import { Card } from './ui';
@@ -48,7 +49,7 @@ export function AccountActions({ appName }: { appName: string }) {
         </Pressable>
       </Card>
       <Text style={{ color: colors.muted, textAlign: 'center', fontSize: 12 }}>
-        {appName} {Constants.expoConfig?.version ?? ''}
+        {appName} {Constants.expoConfig?.version ?? ''} · release {RELEASE}
       </Text>
       {legal}
     </>

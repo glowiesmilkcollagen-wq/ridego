@@ -39,3 +39,15 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Versioning (required for every change)
+
+The owner wants every change traceable. For each change you commit:
+
+1. Raise the release number in `src/lib/version.ts` (`RELEASE`): PATCH for fixes and small changes, MINOR for a new feature,
+   MAJOR for changes that need a new store build. Never edit `app.json` "version" for this (it is the store version and is
+   part of the build fingerprint).
+2. Add an entry at the top of `CHANGELOG.md`: version, date, **what** changed (grouped as App / Server / Dashboard / Store) and
+   **why**, in plain words for a non-programmer.
+3. Commit, then tag the commit: `git tag -a v<version> -m "<one-line summary>"` and push the tag (`git push origin v<version>`).
+4. Never delete or move old tags; they are how older versions are traced and restored.

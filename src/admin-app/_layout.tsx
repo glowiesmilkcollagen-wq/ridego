@@ -10,6 +10,7 @@ import { signOut } from '@/lib/api';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { supabaseConfigured } from '@/lib/supabase';
 import { colors } from '@/lib/theme';
+import { RELEASE } from '@/lib/version';
 
 /** Root of the Pabili admin dashboard (built with APP_VARIANT=admin, mainly used in a web browser). */
 export default function AdminLayout() {
@@ -64,6 +65,7 @@ function Gate() {
       {wide ? (
         <View style={styles.sidebar}>
           <Text style={styles.brand}>🛵 Pabili Admin</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, marginTop: -6, marginBottom: 8 }}>Release {RELEASE}</Text>
           <View style={{ gap: 4, flex: 1 }}>{links}</View>
           <Text style={{ color: colors.muted, fontSize: 12, marginBottom: 8 }} numberOfLines={1}>{session.user.email}</Text>
           <Button title="Log out" variant="outline" color={colors.text} onPress={signOut} />
