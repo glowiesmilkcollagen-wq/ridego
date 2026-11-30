@@ -25,26 +25,27 @@ git tag                       # list all versions
 git show v1.0.2 --stat        # what was in a version
 git diff v1.0.2 v1.0.3        # every line that changed between two versions
 git checkout v1.0.2           # look at the code of an old version (git checkout main to come back)
+git checkout 227be11          # same, using the code ID from this file (works even without tags)
 ```
 To actually roll the phones back, republish an older instant update in **expo.dev → Updates** (Republish), or ask Claude.
 
 ---
 
-## [1.0.4] — 2026-11-30
+## [1.0.4] — 2026-11-30 · code `4ee7741`
 **Versioning and changelog.**
 - **App/Dashboard:** the release number is shown under Account (customer app), Profile (rider app) and in the admin sidebar.
 - **Project:** this CHANGELOG, a git tag for every version (rebuilt for all earlier versions), and the versioning rule in
   `AGENTS.md` so every future change is numbered and logged.
 - *Why:* to trace back how and why each part of the app was built, and to restore an older version if a change goes wrong.
 
-## [1.0.3] — 2026-11-30
+## [1.0.3] — 2026-11-30 · code `1e2c449`
 **Order limits.**
 - **App + Server:** a pabili order can have up to **2 stores** and **5 items per store** (each item can have any quantity).
   The server refuses bigger orders, so older app versions can't get around it.
 - **Store:** Google Play description now says "Up to 2 stores in one order, 5 items per store".
 - *Why:* keeps each errand manageable for one rider on a motorcycle and keeps delivery times short.
 
-## [1.0.2] — 2026-11-27
+## [1.0.2] — 2026-11-27 · code `227be11`
 **Shortest routes, member count.**
 - **Server:** road routes now use the **shortest** of Google's alternative routes for each leg (store → store → home), not the
   fastest. *Why:* the driver fee is charged per km, so customers pay for the shortest road.
@@ -54,7 +55,7 @@ To actually roll the phones back, republish an older instant update in **expo.de
 - **Fix (Google Cloud):** maps fell back to straight lines because the Google billing account had no valid payment method; a
   card was added and road routes and nearby stores came back.
 
-## [1.0.1] — 2026-11-26
+## [1.0.1] — 2026-11-26 · code `4b32b86`
 **After first reviews.**
 - **App (customer):** after ordering, the tracking screen has **✕ Close** and **Back to Home**; Home shows **Your current order
   — tap to track** and an **Order history** link; Activity lists current orders above the history.
@@ -66,7 +67,7 @@ To actually roll the phones back, republish an older instant update in **expo.de
 - **Google Maps:** the Android map key now lists every signing key (upload, Google Play, old rider key, post-quantum) so maps
   work in apps installed from Google Play.
 
-## [1.0.0] — 2026-11-25
+## [1.0.0] — 2026-11-25 · code `50a976b`
 **First store release** (App Store: customer build 10, rider build 5 · Google Play: customer 2, rider 4).
 - **Driver fee:** ₱20 covers the first km, then ₱15 per km for the exact distance (1.5 km = ₱27.50 → ₱28), plus ₱20 per store
   for pabili. "Delivery fee" renamed **Driver fee** everywhere. *Why:* simple, fair pricing that goes to the rider.
@@ -76,7 +77,7 @@ To actually roll the phones back, republish an older instant update in **expo.de
 - **Store names:** RideGoPH: Pabili and RideGoPH: Rider; store graphics and screenshots for both stores.
 - **Android signing:** both apps upload with the same key (EAS `play-upload`).
 
-## [0.6.0] — 2026-11-23
+## [0.6.0] — 2026-11-23 · code `7c3aa02`
 **Live tracking and instant updates.**
 - Maps ask for location when the app opens and zoom to the user.
 - Customers follow the rider live; riders see their own position and the route; a rider can carry up to 2 orders when no
@@ -85,7 +86,7 @@ To actually roll the phones back, republish an older instant update in **expo.de
 - Rebrand to **Pabili** and **Pabili Rider**.
 - Nearby stores from Google Maps (first 1 km, then 3 km), sorted into Pabili categories.
 
-## [0.5.0] — 2026-11-18
+## [0.5.0] — 2026-11-18 · code `d581a2a`
 **Ready for the stores.**
 - Pasugo carries **documents and parcels only** (no passenger rides — those need LTFRB permits).
 - Account deletion, forgot password (6-digit email code via Brevo), privacy policy and terms (in the apps and on
@@ -95,23 +96,23 @@ To actually roll the phones back, republish an older instant update in **expo.de
 - Pin delivery addresses on the map and save up to 20 (the least used is replaced).
 - Store pin and screen layout fixes on iPhone.
 
-## [0.4.0] — 2026-11-17
+## [0.4.0] — 2026-11-17 · code `8921c30`
 **Several stores, any store.**
 - Pabili from several stores (₱20 per store) and from stores not on the list, pinned on the map.
 - Motorcycles only (car option removed).
 - Faster database (one policy per action, indexes) and less app traffic.
 - Road routes through a Supabase Edge Function using the Google Routes API; Google Maps key for Android.
 
-## [0.3.0] — 2026-11-13
+## [0.3.0] — 2026-11-13 · code `1c61798`
 **Live database.**
 - Apps connected to the live Supabase project.
 - Riders keep 70% of each fee; ₱15 booking fee for the company; **beta waiver** (no booking fee, riders keep 100%) turned on.
 
-## [0.2.0] — 2026-11-12
+## [0.2.0] — 2026-11-12 · code `8df9335`
 **Pabili and Pasugo.**
 - Food delivery became **Pabili** (buy and deliver from any store) and Ride became **Pasugo** (pick up and deliver).
 - Real road routes for distance, fees and map lines.
 - Separate rider app, admin dashboard, and the Supabase database with security rules and tests.
 
-## [0.1.0] — 2026-11-08
+## [0.1.0] — 2026-11-08 · code `e2f439e`
 **First prototype.** RideGo: a food delivery and motorcycle taxi app (Expo / React Native).
