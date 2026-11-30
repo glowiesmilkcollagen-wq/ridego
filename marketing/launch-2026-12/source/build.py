@@ -9,14 +9,14 @@ CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#222}
 .s{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Poppins,Inter,sans-serif;color:#fff;
-   background:radial-gradient(circle at 15% 0%,#FF3D7F 0%,#E5195E 40%,#A80D43 100%)}
+   background:radial-gradient(circle at 15% 0%,#FF4B57 0%,#E0284F 42%,#A3122E 100%)}
 .s.green{background:radial-gradient(circle at 15% 0%,#22C673 0%,#0F9D58 45%,#07683A 100%)}
-.s.dark{background:radial-gradient(circle at 50% 42%,#5A0B2A 0%,#1A0610 55%,#0B0307 100%)}
+.s.dark{background:radial-gradient(circle at 50% 42%,#5C0E1C 0%,#1C0609 55%,#0C0304 100%)}
 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2px);background-size:36px 36px}
 .brand{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;letter-spacing:.3px}
 .brand img{width:76px;height:76px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .brand small{display:block;font-weight:600;font-size:20px;opacity:.85;letter-spacing:3px}
-.pill{position:absolute;right:64px;top:72px;background:#FFD84D;color:#7A0A33;font-weight:800;font-size:24px;padding:12px 26px;border-radius:999px;letter-spacing:2px}
+.pill{position:absolute;right:64px;top:72px;background:#FFD84D;color:#7A0A1F;font-weight:800;font-size:24px;padding:12px 26px;border-radius:999px;letter-spacing:2px}
 .green .pill{color:#064D2B}
 .h{font-weight:900;line-height:1.02;letter-spacing:-1.5px}
 .y{color:#FFD84D}
@@ -26,7 +26,7 @@ body{background:#222}
 .foot{position:absolute;left:64px;right:64px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:26px;opacity:.9}
 .card{background:#fff;color:#1A1A1A;border-radius:32px;box-shadow:0 14px 40px rgba(0,0,0,.2)}
 .chk{display:flex;gap:18px;align-items:flex-start;font-weight:700;font-size:34px;line-height:1.25;margin-bottom:26px}
-.chk b{flex:none;width:52px;height:52px;border-radius:50%;background:#FFD84D;color:#7A0A33;display:flex;align-items:center;justify-content:center;font-size:30px}
+.chk b{flex:none;width:52px;height:52px;border-radius:50%;background:#FFD84D;color:#7A0A1F;display:flex;align-items:center;justify-content:center;font-size:30px}
 .green .chk b{color:#064D2B}
 """
 
@@ -46,8 +46,8 @@ S = {}
 
 S[1] = ("dark", brand(None) + f"""
 <div style="position:absolute;left:0;right:0;top:250px;text-align:center">
-  <div style="width:330px;height:330px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#E5195E55 0%,transparent 70%);display:flex;align-items:center;justify-content:center">
-    <img src="{SRC}/logo.png" style="width:220px;border-radius:52px;box-shadow:0 0 90px #E5195E"></div>
+  <div style="width:330px;height:330px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#E0284F55 0%,transparent 70%);display:flex;align-items:center;justify-content:center">
+    <img src="{SRC}/logo.png" style="width:220px;border-radius:52px;box-shadow:0 0 90px #E0284F"></div>
   <div class="sub" style="margin-top:56px;letter-spacing:10px;font-size:30px;opacity:.8">MAY PARATING NA BAGO…</div>
   <div class="h" style="font-size:150px;margin-top:18px">COMING<br><span class="y">SOON</span></div>
   <div class="sub" style="margin-top:44px;font-size:38px">Pagkain · Gamot · Grocery · Padala 🛵</div>
@@ -102,7 +102,7 @@ S[6] = ("", brand() + f"""
 </div>""")
 
 opts = [("A","🍔","Pagkain"),("B","💊","Gamot"),("C","🛒","Grocery"),("D","🔧","Iba pa")]
-oc = "".join(f'<div class="card" style="display:flex;align-items:center;gap:28px;padding:26px 36px"><div style="width:76px;height:76px;border-radius:50%;background:#E5195E;color:#fff;font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center">{l}</div><div style="font-size:64px">{e}</div><div style="font-weight:800;font-size:46px">{t}</div></div>' for l,e,t in opts)
+oc = "".join(f'<div class="card" style="display:flex;align-items:center;gap:28px;padding:26px 36px"><div style="width:76px;height:76px;border-radius:50%;background:#E0284F;color:#fff;font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center">{l}</div><div style="font-size:64px">{e}</div><div style="font-weight:800;font-size:46px">{t}</div></div>' for l,e,t in opts)
 S[7] = ("", brand() + f"""
 <div style="position:absolute;left:100px;right:100px;top:200px">
   <div class="h" style="font-size:80px;text-align:center">Ano ang <span class="y">UNA</span><br>mong ipapabili? 🤔</div>
@@ -110,7 +110,7 @@ S[7] = ("", brand() + f"""
   <div class="sub" style="text-align:center;margin-top:44px">I-comment ang sagot mo! 👇</div>
 </div>""")
 
-days = "".join(f'<div style="aspect-ratio:1;border-radius:16px;background:{"#FFD84D" if i%7 in (2,5) and i<28 else "rgba(255,255,255,.16)"};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;color:{"#7A0A33" if i%7 in (2,5) and i<28 else "#fff"}">?</div>' for i in range(31))
+days = "".join(f'<div style="aspect-ratio:1;border-radius:16px;background:{"#FFD84D" if i%7 in (2,5) and i<28 else "rgba(255,255,255,.16)"};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;color:{"#7A0A1F" if i%7 in (2,5) and i<28 else "#fff"}">?</div>' for i in range(31))
 S[8] = ("", brand() + f"""
 <div style="position:absolute;left:100px;right:100px;top:200px;text-align:center">
   <div class="sub y" style="font-size:32px;letter-spacing:6px;font-weight:800">DECEMBER 2026</div>
@@ -120,7 +120,7 @@ S[8] = ("", brand() + f"""
 </div>""")
 
 steps = [("1","Pumili ng tindahan at isulat ang listahan"),("2","Rider ang bibili — kita mo siya live sa mapa 📍"),("3","Bayaran pagdating: resibo + fee. Tapos! ✅")]
-st = "".join(f'<div style="display:flex;gap:24px;align-items:center;margin-bottom:38px"><div style="flex:none;width:92px;height:92px;border-radius:28px;background:#FFD84D;color:#7A0A33;font-weight:900;font-size:56px;display:flex;align-items:center;justify-content:center">{n}</div><div style="font-weight:700;font-size:36px;line-height:1.25">{t}</div></div>' for n,t in steps)
+st = "".join(f'<div style="display:flex;gap:24px;align-items:center;margin-bottom:38px"><div style="flex:none;width:92px;height:92px;border-radius:28px;background:#FFD84D;color:#7A0A1F;font-weight:900;font-size:56px;display:flex;align-items:center;justify-content:center">{n}</div><div style="font-weight:700;font-size:36px;line-height:1.25">{t}</div></div>' for n,t in steps)
 S[9] = ("", brand() + f"""
 <div style="position:absolute;left:64px;top:210px;width:570px">
   <div class="h" style="font-size:88px;margin-bottom:56px">Ganito<br><span class="y">kadali.</span> 👇</div>
@@ -151,7 +151,7 @@ S[12] = ("", brand("IT'S OFFICIAL") + f"""
   <div class="sub" style="letter-spacing:8px;font-size:34px">📍 UNANG BUBUKSAN SA…</div>
   <div style="font-size:190px;margin-top:30px;line-height:1">📍</div>
   <div class="h y" style="font-size:200px;line-height:.95;margin-top:10px">CARCAR<br>CITY!</div>
-  <div class="card" style="display:inline-block;margin-top:56px;padding:28px 56px;font-weight:900;font-size:48px;color:#E5195E">Carcarnon, kayo ang mauuna! 🛵</div>
+  <div class="card" style="display:inline-block;margin-top:56px;padding:28px 56px;font-weight:900;font-size:48px;color:#E0284F">Carcarnon, kayo ang mauuna! 🛵</div>
 </div>""")
 
 S[13] = ("", brand("MALAPIT NA") + f"""
@@ -222,7 +222,7 @@ S[18] = ("green", brand("HIRING PA RIN") + f"""
 <div class="foot"><span>💬 Comment "RIDER" o i-message kami</span><span>#RideGoPH</span></div>""")
 
 items = ["Hamon","Keso de bola","Spaghetti + sauce","Fruit salad","Yelo + softdrinks"]
-lst = "".join(f'<div style="display:flex;gap:22px;align-items:center;font-weight:700;font-size:40px;padding:16px 0;border-bottom:2px dashed #F3C3D4"><span style="width:46px;height:46px;border:4px solid #E5195E;border-radius:10px;flex:none"></span>{t}</div>' for t in items)
+lst = "".join(f'<div style="display:flex;gap:22px;align-items:center;font-weight:700;font-size:40px;padding:16px 0;border-bottom:2px dashed #F5C2C9"><span style="width:46px;height:46px;border:4px solid #E0284F;border-radius:10px;flex:none"></span>{t}</div>' for t in items)
 S[19] = ("", brand() + XMAS + f"""
 <div style="position:absolute;left:110px;right:110px;top:200px">
   <div class="h" style="font-size:96px;text-align:center">Noche Buena<br><span class="y">checklist</span> 🎄</div>
