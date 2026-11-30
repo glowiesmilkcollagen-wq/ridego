@@ -100,7 +100,7 @@ Searches are cached per ~1 km area for a day. Check usage in Google Cloud → Bi
   > Pabili brings it to you — from any store, anywhere in town.
   >
   > PABILI — We buy it for you
-  > Need food, medicine, groceries or hardware? Pick a store or type any store (even a small sari-sari store), write your list, and a Pabili rider buys it with their own money and brings it to your door. You pay the rider the exact receipt amount plus the driver fee. Up to 5 stores in one order.
+  > Need food, medicine, groceries or hardware? Pick a store or type any store (even a small sari-sari store), write your list, and a Pabili rider buys it with their own money and brings it to your door. You pay the rider the exact receipt amount plus the driver fee. Up to 2 stores in one order, 5 items per store.
   >
   > PASUGO — We pick it up for you
   > Documents, a bag, a package: a rider picks it up and brings it to you or anyone you choose.

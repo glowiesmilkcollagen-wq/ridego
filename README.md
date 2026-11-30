@@ -13,7 +13,7 @@ Three apps from one codebase (Expo / React Native), connected through one **Supa
 ## What each app does
 
 **Pabili (customers)**
-- **Pabili** — buy anything (food, medicine, groceries, hardware…) from a suggested store or *any* store — or from **up to 5 stores in one order**
+- **Pabili** — buy anything (food, medicine, groceries, hardware…) from a suggested store or *any* store — or from **up to 2 stores in one order (up to 5 items each)**
   (e.g. chicken from one place and medicine from another), each with its own shopping list. The fee adds **₱20 per store**, including the first
   (Admin → Fees & commission). Write the shopping list;
   a rider buys it with their own money and brings it. The customer repays the receipt amount plus the driver fee — **the app only charges the driver fee.**

@@ -11,7 +11,9 @@ import { ErrandItem, PaymentMethod, Stop } from './trips';
 export type ErrandStop = { key: string; store: Stop; storeId: string | null; items: ErrandItem[] };
 /** The pabili draft: the stores in visiting order. */
 type Errand = { stops: ErrandStop[] };
-export const MAX_STORES = 5;
+/** A pabili order can include up to 2 stores, with up to 5 different items each (each item has its own quantity). */
+export const MAX_STORES = 2;
+export const MAX_ITEMS_PER_STORE = 5;
 type State = {
   ready: boolean;
   home: Stop;
@@ -96,6 +98,7 @@ function useStoreValue() {
               stops: s.errand.stops.map((st) => {
                 if (st.key !== stopKey) return st;
                 const existing = st.items.find((i) => i.name.toLowerCase() === clean.toLowerCase());
+                if (!existing && st.items.length >= MAX_ITEMS_PER_STORE) return st;
                 const items = existing
                   ? st.items.map((i) => (i === existing ? { ...i, qty: i.qty + 1 } : i))
                   : [...st.items, { id: uid(), name: clean, qty: 1 }];

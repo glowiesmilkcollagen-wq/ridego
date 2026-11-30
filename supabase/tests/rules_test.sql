@@ -202,7 +202,9 @@ select pg_temp.check((select store_count || '/' || pickup_name || '/' || jsonb_a
   '2 stores: pickup is the first store, both lists kept, fee 59 (base set in section 14) + (8-1)*15 + 2*20 = 204');
 select pg_temp.expect_error($$select place_order('{"kind":"pabili","dropoff":{"name":"H","lat":14.58,"lng":121.06},"km":8,"stops":[{"name":"A","lat":14.55,"lng":121.02,"items":[]}]}')$$, 'at least one item for A');
 select pg_temp.expect_error($$select place_order(jsonb_build_object('kind','pabili','dropoff',jsonb_build_object('name','H','lat',14.58,'lng',121.06),'km',8,
-  'stops',(select jsonb_agg(jsonb_build_object('name','S'||i,'lat',14.55,'lng',121.02,'items',jsonb_build_array(jsonb_build_object('id','x','name','x','qty',1)))) from generate_series(1,6) i)))$$, 'at most 5 stores');
+  'stops',(select jsonb_agg(jsonb_build_object('name','S'||i,'lat',14.55,'lng',121.02,'items',jsonb_build_array(jsonb_build_object('id','x','name','x','qty',1)))) from generate_series(1,3) i)))$$, 'at most 2 stores');
+select pg_temp.expect_error($$select place_order(jsonb_build_object('kind','pabili','dropoff',jsonb_build_object('name','H','lat',14.58,'lng',121.06),'km',8,
+  'stops',jsonb_build_array(jsonb_build_object('name','S','lat',14.55,'lng',121.02,'items',(select jsonb_agg(jsonb_build_object('id','x'||i,'name','x'||i,'qty',1)) from generate_series(1,6) i)))))$$, 'At most 5 items per store');
 
 \echo '18. a pabili store right next to the customer is fine; a pasugo that short is not'
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000c2');

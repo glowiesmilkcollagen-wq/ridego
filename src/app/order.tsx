@@ -12,7 +12,7 @@ import { placeOrder, usePrices, useStores } from '@/lib/api';
 import { CATEGORIES, DEFAULT_ITEM_EXAMPLE, Store } from '@/lib/data';
 import { currentBookingFee, distanceFee, etaMinutes, storesFee } from '@/lib/pricing';
 import { useRouteVia } from '@/lib/routing';
-import { ErrandStop, MAX_STORES, useStore } from '@/lib/store';
+import { ErrandStop, MAX_ITEMS_PER_STORE, MAX_STORES, useStore } from '@/lib/store';
 import { errorText } from '@/lib/supabase';
 import { colors, peso, radius } from '@/lib/theme';
 
@@ -164,7 +164,8 @@ export default function Order() {
 function StoreSection({ stop, index, count, known }: { stop: ErrandStop; index: number; count: number; known?: Store }) {
   const { addErrandItem, changeErrandQty, removeErrandStore } = useStore();
   const [draft, setDraft] = useState('');
-  const suggestions = (known?.favorites ?? []).filter((f) => !stop.items.some((i) => i.name.toLowerCase() === f.toLowerCase()));
+  const full = stop.items.length >= MAX_ITEMS_PER_STORE;
+  const suggestions = full ? [] : (known?.favorites ?? []).filter((f) => !stop.items.some((i) => i.name.toLowerCase() === f.toLowerCase()));
   const example = CATEGORIES.find((c) => c.key === known?.category)?.example ?? DEFAULT_ITEM_EXAMPLE;
   const add = () => {
     addErrandItem(stop.key, draft);
@@ -194,6 +195,11 @@ function StoreSection({ stop, index, count, known }: { stop: ErrandStop; index: 
         )}
       </View>
 
+      {full ? (
+        <Text style={{ color: colors.muted, lineHeight: 19 }}>
+          This store has the maximum of {MAX_ITEMS_PER_STORE} items. Use + and − to change quantities, or remove an item to add a different one.
+        </Text>
+      ) : (
       <View style={styles.addRow}>
         <TextInput
           value={draft} onChangeText={setDraft} onSubmitEditing={add} returnKeyType="done" blurOnSubmit={false}
@@ -203,6 +209,10 @@ function StoreSection({ stop, index, count, known }: { stop: ErrandStop; index: 
           <MaterialCommunityIcons name="plus" size={22} color="#fff" />
         </Pressable>
       </View>
+      )}
+      {!full && stop.items.length > 0 ? (
+        <Text style={{ color: colors.muted, fontSize: 12, marginTop: 6 }}>{stop.items.length} of {MAX_ITEMS_PER_STORE} items</Text>
+      ) : null}
 
       {suggestions.length > 0 && (
         <View style={styles.suggest}>

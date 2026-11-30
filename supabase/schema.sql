@@ -308,10 +308,11 @@ begin
     -- Pabili from several stores: the first store is the pickup; check each store has a place and a list.
     n_stores := jsonb_array_length(stops);
     if n_stores < 1 then raise exception 'Add at least one store'; end if;
-    if n_stores > 5 then raise exception 'A pabili order can include at most 5 stores'; end if;
+    if n_stores > 2 then raise exception 'A pabili order can include at most 2 stores'; end if;
     for stop in select * from jsonb_array_elements(stops) loop
       if (stop ->> 'lat') is null or (stop ->> 'lng') is null or coalesce(trim(stop ->> 'name'), '') = '' then raise exception 'Each store needs a name and location'; end if;
       if jsonb_array_length(coalesce(stop -> 'items', '[]'::jsonb)) = 0 then raise exception 'Add at least one item for %', stop ->> 'name'; end if;
+      if jsonb_array_length(stop -> 'items') > 5 then raise exception 'At most 5 items per store (% has %)', stop ->> 'name', jsonb_array_length(stop -> 'items'); end if;
       all_items := all_items || (stop -> 'items');
     end loop;
     plat := (stops -> 0 ->> 'lat')::double precision;
@@ -321,6 +322,7 @@ begin
   end if;
   if plat is null or plng is null or dlat is null or dlng is null then raise exception 'Pickup and drop-off are required'; end if;
   if k = 'pabili' and jsonb_array_length(coalesce(p -> 'items', '[]'::jsonb)) = 0 then raise exception 'Add at least one item to buy'; end if;
+  if k = 'pabili' and stops is null and jsonb_array_length(p -> 'items') > 5 then raise exception 'At most 5 items per store'; end if;
   if k = 'pasugo' and coalesce(trim(p ->> 'description'), '') = '' then raise exception 'Describe what the rider will pick up'; end if;
   -- RideGo uses motorcycles only (the vehicle column stays for older orders).
   veh := 'moto';
