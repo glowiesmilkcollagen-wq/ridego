@@ -33,6 +33,19 @@ To actually roll the phones back, republish an older instant update in **expo.de
 
 ---
 
+## [1.0.6] — 2026-12-01 · code (next commit)
+**Security hardening.**
+- **Server:** at most **3 orders in progress** per customer; notes up to 500 characters; order data up to 64 KB; receipt
+  totals up to ₱100,000. Anonymous visitors have no table access at all, and signed-in users lost database rights the apps
+  never use (emptying whole tables).
+- **Server (Google Maps):** each account may make 150 uncached map requests an hour and everyone together 3,000 a day;
+  above that, routes use the free map service instead. *Why:* someone could otherwise script fake requests and run up
+  the Google bill.
+- **Project:** `docs/SECURITY.md` explains what protects the app and lists the owner's dashboard to-dos (Google quota cap,
+  Firebase key restriction, 2-step verification).
+- *Why:* a security review of the database rules and server functions; these close abuse and cost risks. No data
+  leaks were found.
+
 ## [1.0.5] — 2026-12-01 · code `0959851`
 **Shorter store lists in the Pabili tab.**
 - **App (customer):** the Pabili tab now shows four short lists of **5 stores each**: ⭐ **Featured** (the big brands),

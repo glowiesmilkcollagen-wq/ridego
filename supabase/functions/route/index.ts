@@ -221,6 +221,18 @@ async function googlePlaces(center: P): Promise<Place[]> {
 
 // ---------- cache ----------
 const fresh = () => new Date(Date.now() - CACHE_DAYS * 864e5).toISOString();
+/** Google is paid per request: each account gets 150 uncached Google requests an hour, everyone together 3,000 a
+ * day (public.use_google_quota). Above that, routes use the free OSRM server and places return nothing. */
+async function googleAllowed(user: string): Promise<boolean> {
+  if (!GOOGLE_KEY) return false;
+  const { data, error } = await db.rpc('use_google_quota', { p_user: user });
+  if (error) {
+    console.error('quota check failed', error.message);
+    return false;
+  }
+  return data === true;
+}
+
 async function cacheGet(keys: string[]) {
   const { data } = await db.from('route_cache').select('key, km, path').in('key', keys).gte('created_at', fresh());
   return new Map((data ?? []).map((r) => [r.key as string, r]));
@@ -237,7 +249,8 @@ Deno.serve(async (req) => {
 
   const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '') ?? '';
   const { data: claims, error: authErr } = await authClient.auth.getClaims(token);
-  if (authErr || !claims?.claims?.sub) return json({ error: 'Please sign in.' }, 401);
+  const user = claims?.claims?.sub;
+  if (authErr || !user) return json({ error: 'Please sign in.' }, 401);
 
   const body = await req.json().catch(() => ({}));
   const source = GOOGLE_KEY ? 'google' : 'osrm';
@@ -250,10 +263,11 @@ Deno.serve(async (req) => {
       const key = `r2:${source}:${points.map(round).join(';')}`; // r2: shortest of Google's alternatives
       const hit = (await cacheGet([key])).get(key);
       if (hit) return json({ km: hit.km, path: hit.path ?? [], source, cached: true });
-      const r = GOOGLE_KEY ? await googleRoute(points) : await osrmRoute(points);
+      const useGoogle = await googleAllowed(user);
+      const r = useGoogle ? await googleRoute(points) : await osrmRoute(points);
       const path = thin(r.path);
-      await cachePut([{ key, km: r.km, path, source }]);
-      return json({ km: r.km, path, source });
+      if (useGoogle || !GOOGLE_KEY) await cachePut([{ key, km: r.km, path, source }]);
+      return json({ km: r.km, path, source: useGoogle || !GOOGLE_KEY ? source : 'osrm' });
     }
     if (body.op === 'places') {
       const at = body.at;
@@ -265,6 +279,7 @@ Deno.serve(async (req) => {
       const since = new Date(Date.now() - PLACES_CACHE_HOURS * 3600e3).toISOString();
       const { data: hit } = await db.from('route_cache').select('path').eq('key', key).gte('created_at', since).maybeSingle();
       if (hit?.path) return json({ places: hit.path, source: 'google', cached: true });
+      if (!(await googleAllowed(user))) return json({ places: [], source: 'limit' });
       try {
         const places = await googlePlaces(cell);
         await db.from('route_cache').upsert({ key, km: 0, path: places, source: 'google-places', created_at: new Date().toISOString() });
@@ -286,13 +301,15 @@ Deno.serve(async (req) => {
       const missing = km.map((k, i) => (k == null ? i : -1)).filter((i) => i >= 0);
       if (missing.length) {
         const sub = missing.map((i) => origins[i] as P);
-        const got = GOOGLE_KEY ? await googleMatrix(sub, dest) : await osrmMatrix(sub, dest);
+        const useGoogle = await googleAllowed(user);
+        const got = useGoogle ? await googleMatrix(sub, dest) : await osrmMatrix(sub, dest);
         const rows: { key: string; km: number; source: string }[] = [];
         got.forEach((k, j) => {
           km[missing[j]] = k;
           if (k != null) rows.push({ key: keys[missing[j]], km: k, source });
         });
-        await cachePut(rows);
+        // OSRM answers given in place of Google are not cached under Google's key.
+        if (useGoogle || !GOOGLE_KEY) await cachePut(rows);
       }
       return json({ km, source });
     }

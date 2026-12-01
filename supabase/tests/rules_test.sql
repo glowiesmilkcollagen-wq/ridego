@@ -273,6 +273,8 @@ reset role;
 select pg_temp.check(exists (select 1 from pushes where "to" = 'ExponentPushToken[rider-b1]' and title like 'New pasugo job%' and channel = 'jobs'), 'nearby online rider gets the new job');
 -- A far-away order (Cebu) doesn't alert this rider.
 delete from net.sent;
+reset role;
+update public.orders set status = 'cancelled' where customer_id = '00000000-0000-0000-0000-0000000000c2' and status in ('searching', 'accepted', 'at_pickup', 'picked_up'); -- test customer: start with no open orders
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000c2');
 select place_order('{"kind":"pasugo","cargo":"parcel","pickup":{"name":"Cebu office","lat":10.3157,"lng":123.8854},"dropoff":{"name":"Cebu home","lat":10.33,"lng":123.90},"km":3,"description":"bag"}');
 reset role;
@@ -329,6 +331,8 @@ update public.orders set status = 'cancelled' where status in ('searching', 'acc
 -- Carcar City, Cebu. Rider R1 (b1) is the only rider online; its first job goes north (pickup P1 → drop-off D1).
 update public.riders set online = false where id <> '00000000-0000-0000-0000-0000000000b1';
 update public.riders set online = true, lat = 10.1000, lng = 123.6400, location_at = now() where id = '00000000-0000-0000-0000-0000000000b1';
+reset role;
+update public.orders set status = 'cancelled' where customer_id = '00000000-0000-0000-0000-0000000000c2' and status in ('searching', 'accepted', 'at_pickup', 'picked_up'); -- test customer: start with no open orders
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000c2');
 insert into ctx select 'j1', (place_order('{"kind":"pasugo","cargo":"parcel","pickup":{"name":"P1","lat":10.1000,"lng":123.6400},"dropoff":{"name":"D1","lat":10.1500,"lng":123.6400},"km":6,"description":"bag"}')).id;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000b1');
@@ -368,3 +372,19 @@ select pg_temp.check(not exists (select 1 from admin_rider_emails() where id = '
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select pg_temp.expect_error($$select * from admin_rider_emails()$$, 'Admins only');
 reset role;
+
+\echo '24. security limits: open orders, order size, receipt total, Google quota, table rights'
+-- c2 already has 3 orders in progress (section 22).
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000c2');
+select pg_temp.expect_error($$select place_order('{"kind":"pasugo","cargo":"parcel","pickup":{"name":"A","lat":10.1,"lng":123.64},"dropoff":{"name":"B","lat":10.15,"lng":123.64},"km":6,"description":"x"}')$$, '3 orders in progress');
+select pg_temp.expect_error(format($$select place_order('{"kind":"pasugo","cargo":"parcel","pickup":{"name":"A","lat":10.1,"lng":123.64},"dropoff":{"name":"B","lat":10.15,"lng":123.64},"km":6,"description":"%s"}')$$, repeat('x', 501)), 'at most 500 characters');
+select pg_temp.expect_error(format($$select place_order('{"kind":"pasugo","cargo":"parcel","pickup":{"name":"A","lat":10.1,"lng":123.64},"dropoff":{"name":"B","lat":10.15,"lng":123.64},"km":6,"description":"x","path":"%s"}')$$, repeat('x', 70000)), 'too large');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000b1');
+select advance_order((select v::uuid from ctx where k = 'j1'));
+select pg_temp.check((select status from orders where id = (select v::uuid from ctx where k = 'j1')) = 'at_pickup', 'rider at pickup');
+select pg_temp.expect_error($$select use_google_quota(auth.uid())$$, 'permission denied');
+select pg_temp.expect_error($$select * from api_usage$$, 'permission denied');
+reset role;
+select pg_temp.check((select bool_and(public.use_google_quota('00000000-0000-0000-0000-0000000000c2', 2, 1000)) from generate_series(1, 2)), 'quota allows the first 2 calls');
+select pg_temp.check(not public.use_google_quota('00000000-0000-0000-0000-0000000000c2', 2, 1000), 'quota refuses the 3rd call in the hour');
+select pg_temp.check(not has_table_privilege('authenticated', 'public.orders', 'truncate') and not has_table_privilege('anon', 'public.saved_addresses', 'select'), 'no truncate for users, no table access for anonymous');

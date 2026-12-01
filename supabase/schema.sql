@@ -324,6 +324,9 @@ begin
   if k = 'pabili' and jsonb_array_length(coalesce(p -> 'items', '[]'::jsonb)) = 0 then raise exception 'Add at least one item to buy'; end if;
   if k = 'pabili' and stops is null and jsonb_array_length(p -> 'items') > 5 then raise exception 'At most 5 items per store'; end if;
   if k = 'pasugo' and coalesce(trim(p ->> 'description'), '') = '' then raise exception 'Describe what the rider will pick up'; end if;
+  -- Size limits, so nobody can fill the database with huge orders, and at most 3 open orders per customer (checked below).
+  if octet_length(p::text) > 65536 then raise exception 'This order is too large'; end if;
+  if length(coalesce(p ->> 'note', '')) > 500 or length(coalesce(p ->> 'description', '')) > 500 then raise exception 'Notes can be at most 500 characters'; end if;
   -- RideGo uses motorcycles only (the vehicle column stays for older orders).
   veh := 'moto';
 
@@ -348,6 +351,9 @@ begin
     dist := 0.3;
   end if;
 
+  if (select count(*) from public.orders where customer_id = me.id and status in ('searching', 'accepted', 'at_pickup', 'picked_up')) >= 3 then
+    raise exception 'You already have 3 orders in progress. Wait for one to finish first';
+  end if;
   base := public.compute_fee(k, dist, veh, n_stores);
   if promo is not null then
     select pd.discount into disc from public.promo_discount(promo, k, base) pd;
@@ -462,6 +468,7 @@ begin
     update public.orders set status = 'at_pickup', at_pickup_at = now() where id = p_id returning * into o;
   elsif o.status = 'at_pickup' then
     if o.kind = 'pabili' and coalesce(p_receipt, 0) <= 0 then raise exception 'Enter the receipt total'; end if;
+    if p_receipt > 100000 then raise exception 'The receipt total looks wrong (more than ₱100,000)'; end if;
     update public.orders set status = 'picked_up', picked_up_at = now(),
       receipt_amount = case when o.kind = 'pabili' then p_receipt end where id = p_id returning * into o;
   elsif o.status = 'picked_up' then
@@ -994,3 +1001,37 @@ grant execute on function public.my_second_jobs() to authenticated;
 revoke execute on function private.km_to_segment(double precision, double precision, double precision, double precision, double precision, double precision),
   private.along(double precision, double precision, double precision, double precision, double precision, double precision),
   private.on_the_way(public.riders, public.orders, public.orders), private.free_rider_near(public.orders, uuid) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- Security hardening (release 1.0.6)
+-- ---------------------------------------------------------------------------------------------------------------
+-- The apps never need TRUNCATE, TRIGGER or REFERENCES (row-level security does not cover TRUNCATE), and anonymous
+-- visitors need no table access at all.
+revoke truncate, trigger, references on all tables in schema public from anon, authenticated;
+revoke all on all tables in schema public from anon;
+
+-- Google Maps is paid per request: the route function asks here before every request that is not cached.
+-- Each account may make 150 uncached requests an hour, and everyone together 3,000 a day; above that the function
+-- uses the free OSRM server (routes) or Pabili's own store list (places), so the app keeps working.
+create table if not exists public.api_usage (
+  bucket text primary key,                -- 'u:<user id>:<hour>' or 'all:<day>'
+  calls int not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table public.api_usage enable row level security;
+revoke all on public.api_usage from anon, authenticated;
+create index if not exists api_usage_created_idx on public.api_usage (created_at);
+
+create or replace function public.use_google_quota(p_user uuid, p_per_hour int default 150, p_per_day int default 3000)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare mine int; total int;
+begin
+  insert into public.api_usage (bucket, calls) values ('u:' || p_user || ':' || to_char(now(), 'YYYYMMDDHH24'), 1)
+  on conflict (bucket) do update set calls = public.api_usage.calls + 1 returning calls into mine;
+  insert into public.api_usage (bucket, calls) values ('all:' || to_char(now(), 'YYYYMMDD'), 1)
+  on conflict (bucket) do update set calls = public.api_usage.calls + 1 returning calls into total;
+  delete from public.api_usage where created_at < now() - interval '3 days';
+  return mine <= p_per_hour and total <= p_per_day;
+end $$;
+revoke execute on function public.use_google_quota(uuid, int, int) from public, anon, authenticated;
+grant execute on function public.use_google_quota(uuid, int, int) to service_role;
