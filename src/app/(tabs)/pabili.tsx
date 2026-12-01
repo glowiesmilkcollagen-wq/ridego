@@ -1,14 +1,14 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import StoreCard from '@/components/StoreCard';
 import TypeStoreRow from '@/components/TypeStoreRow';
 import { Chip, Empty } from '@/components/ui';
-import { CATEGORIES, Category } from '@/lib/data';
+import { CATEGORIES, Category, Store } from '@/lib/data';
 import { roadKm } from '@/lib/geo';
-import { isFeatured, NEARBY_KM, useNearbyStores } from '@/lib/nearby';
+import { featuredStores, NEARBY_KM, PER_GROUP, SHOWN_CATEGORIES, topOfCategory, useNearbyStores } from '@/lib/nearby';
 import { errandCount, useStore } from '@/lib/store';
 import { colors, radius } from '@/lib/theme';
 
@@ -22,18 +22,35 @@ export default function Pabili() {
   const [featured, setFeatured] = useState(false);
   const count = errandCount(state.errand);
 
-  const list = useMemo(() => {
+  // Without a search: short lists of 5 (Featured, Food, Medicine, Hardware), big brands first.
+  // With a search: every matching store in those groups, nearest first.
+  const sections = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return stores.filter((r) => (!cat || r.category === cat) && (!featured || isFeatured(r)) && (!s ||
-      `${r.name} ${r.tagline}`.toLowerCase().includes(s) ||
-      r.favorites.some((f) => f.toLowerCase().includes(s))));
+    const shown = stores.filter((r) => SHOWN_CATEGORIES.includes(r.category));
+    if (s) {
+      const hits = shown.filter((r) => (!cat || r.category === cat) &&
+        (`${r.name} ${r.tagline}`.toLowerCase().includes(s) || r.favorites.some((f) => f.toLowerCase().includes(s))));
+      return hits.length ? [{ key: 'search', title: '', data: hits }] : [];
+    }
+    const groups: { key: string; title: string; data: Store[] }[] = [];
+    if (!cat) groups.push({ key: 'featured', title: '⭐ Featured', data: featuredStores(stores).slice(0, PER_GROUP) });
+    if (!featured) {
+      for (const c of SHOWN_CATEGORIES) {
+        if (cat && cat !== c) continue;
+        const emoji = CATEGORIES.find((x) => x.key === c)?.emoji ?? '';
+        groups.push({ key: c, title: `${emoji} ${c}`, data: topOfCategory(stores, c) });
+      }
+    }
+    return groups.filter((g) => g.data.length);
   }, [q, cat, featured, stores]);
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.bg }}>
-      <FlatList
-        data={list}
+      <SectionList
+        sections={sections}
         keyExtractor={(r) => r.id}
+        stickySectionHeadersEnabled={false}
+        renderSectionHeader={({ section }) => (section.title ? <Text style={styles.group}>{section.title}</Text> : null)}
         contentContainerStyle={{ padding: 16, paddingBottom: count ? 100 : 24 }}
         ListHeaderComponent={
           <View>
@@ -62,9 +79,9 @@ export default function Pabili() {
             </View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginVertical: 14, marginHorizontal: -16 }} contentContainerStyle={{ paddingHorizontal: 16 }}>
               <Chip label="All" active={!cat && !featured} onPress={() => { setCat(null); setFeatured(false); }} />
-              <Chip label="Featured" icon="⭐" active={featured} onPress={() => setFeatured((v) => !v)} />
-              {CATEGORIES.map((c) => (
-                <Chip key={c.key} label={c.key} icon={c.emoji} active={cat === c.key} onPress={() => setCat(cat === c.key ? null : c.key)} />
+              <Chip label="Featured" icon="⭐" active={featured} onPress={() => { setCat(null); setFeatured((v) => !v); }} />
+              {CATEGORIES.filter((c) => SHOWN_CATEGORIES.includes(c.key)).map((c) => (
+                <Chip key={c.key} label={c.key} icon={c.emoji} active={cat === c.key} onPress={() => { setFeatured(false); setCat(cat === c.key ? null : c.key); }} />
               ))}
             </ScrollView>
             {q.trim() ? <TypeStoreRow q={q} mode="start" card /> : null}
@@ -94,6 +111,7 @@ export default function Pabili() {
 
 const styles = StyleSheet.create({
   h1: { fontSize: 26, fontWeight: '800', color: colors.text, marginBottom: 10 },
+  group: { fontSize: 17, fontWeight: '800', color: colors.text, marginTop: 14, marginBottom: 8 },
   h2: { fontSize: 18, fontWeight: '800', color: colors.text, marginTop: 20, marginBottom: 10 },
   how: { backgroundColor: colors.primarySoft, borderRadius: radius.md, padding: 12, marginBottom: 12 },
   howText: { color: colors.text, lineHeight: 20 },

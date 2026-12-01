@@ -33,6 +33,15 @@ To actually roll the phones back, republish an older instant update in **expo.de
 
 ---
 
+## [1.0.5] — 2026-12-01 · code (next commit)
+**Shorter store lists in the Pabili tab.**
+- **App (customer):** the Pabili tab now shows four short lists of **5 stores each**: ⭐ **Featured** (the big brands),
+  🍔 **Food**, 💊 **Medicine** and 🔧 **Hardware**. In each list the big brands come first (Jollibee, McDonald's, Mercury
+  Drug, Rose Pharmacy, CitiHardware, Wilcon, Ace Hardware, Handyman, True Value, AllHome…), then the nearest other stores.
+  **Groceries, Convenience, Gifts and Pets** lists were removed. Searching still finds every food, medicine and hardware
+  store within 6 km, and "Buy from any store" still works for any shop (groceries included). Home still shows 5 featured stores.
+- *Why:* long lists were hard to scroll; customers see the main stores at a glance.
+
 ## [1.0.4] — 2026-11-30 · code `4ee7741`
 **Versioning and changelog.**
 - **App/Dashboard:** the release number is shown under Account (customer app), Profile (rider app) and in the admin sidebar.

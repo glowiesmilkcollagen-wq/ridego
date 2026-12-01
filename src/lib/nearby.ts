@@ -47,6 +47,10 @@ const FEATURED: { key: string; match: RegExp; emoji: string; category: Category 
   { key: 'chb', match: /cebu home (builders|& builders|and builders)|\bchb\b/i, emoji: '🔧', category: 'Hardware' },
   { key: 'citi', match: /citi ?hardware/i, emoji: '🔧', category: 'Hardware' },
   { key: 'depot', match: /home ?depot|wilcon/i, emoji: '🔧', category: 'Hardware' },
+  { key: 'ace', match: /\bace hardware/i, emoji: '🔧', category: 'Hardware' },
+  { key: 'handyman', match: /handyman/i, emoji: '🔧', category: 'Hardware' },
+  { key: 'truevalue', match: /true ?value/i, emoji: '🔧', category: 'Hardware' },
+  { key: 'allhome', match: /all ?home/i, emoji: '🔧', category: 'Hardware' },
   // Malls last: a shop inside one ("Rose Pharmacy Gaisano Grand") counts as the shop's brand.
   { key: 'savemore', match: /savemore|save more/i, emoji: '🛒', category: 'Groceries' },
   { key: 'sm', match: /^sm\b|\bsm (city|supermarket|hypermarket|store|department|seaside|mall)/i, emoji: '🛍️', category: 'Groceries' },
@@ -159,4 +163,18 @@ export function featuredStores(stores: Store[]): Store[] {
     seen.add(b.key);
     return true;
   });
+}
+
+/** Store groups shown in the Pabili tab. Groceries, convenience stores, gifts and pets are not listed (customers can still
+ * order from them with "Buy from any store"). */
+export const SHOWN_CATEGORIES: Category[] = ['Food', 'Medicine', 'Hardware'];
+/** How many stores each group in the Pabili tab (and Featured) shows. */
+export const PER_GROUP = 5;
+
+/** Up to PER_GROUP stores of one group: the nearest branch of each big brand first, then the nearest other stores. */
+export function topOfCategory(stores: Store[], category: Category, n = PER_GROUP): Store[] {
+  const inCat = stores.filter((s) => s.category === category);
+  const brands = featuredStores(inCat);
+  const others = inCat.filter((s) => !brandOf(s.name));
+  return [...brands, ...others].slice(0, n);
 }
