@@ -33,7 +33,7 @@ To actually roll the phones back, republish an older instant update in **expo.de
 
 ---
 
-## [1.0.6] — 2026-12-01 · code (next commit)
+## [1.0.6] — 2026-12-01 · code `95959b2`
 **Security hardening.**
 - **Server:** at most **3 orders in progress** per customer; notes up to 500 characters; order data up to 64 KB; receipt
   totals up to ₱100,000. Anonymous visitors have no table access at all, and signed-in users lost database rights the apps
