@@ -33,7 +33,7 @@ To actually roll the phones back, republish an older instant update in **expo.de
 
 ---
 
-## [1.0.5] — 2026-12-01 · code (next commit)
+## [1.0.5] — 2026-12-01 · code `0959851`
 **Shorter store lists in the Pabili tab.**
 - **App (customer):** the Pabili tab now shows four short lists of **5 stores each**: ⭐ **Featured** (the big brands),
   🍔 **Food**, 💊 **Medicine** and 🔧 **Hardware**. In each list the big brands come first (Jollibee, McDonald's, Mercury
